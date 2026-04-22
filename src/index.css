@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-pif-dark text-pif-text font-sans;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-pif-surface;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-pif-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-pif-muted;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-pif-green hover:bg-pif-gold active:scale-[0.98] text-white font-medium px-4 py-2 rounded-lg flex items-center gap-2 text-sm;
+    transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-secondary {
+    @apply bg-pif-surface-2 hover:bg-pif-border active:scale-[0.98] text-pif-text font-medium px-4 py-2 rounded-lg flex items-center gap-2 text-sm border border-pif-border;
+    transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card {
+    @apply bg-pif-surface border border-slate-200/70 rounded-2xl p-6;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .input {
+    @apply bg-pif-surface-2 border border-pif-border text-pif-text rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-pif-green placeholder-pif-muted w-full;
+    transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .select {
+    @apply bg-pif-surface-2 border border-pif-border text-pif-text rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-pif-green w-full appearance-none cursor-pointer;
+    transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .table-row {
+    @apply border-b border-pif-border hover:bg-pif-surface-2 cursor-pointer;
+    transition: background-color 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Shimmer animation for loading skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #F0F2F5 25%, #E8EBF0 50%, #F0F2F5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Slide-in panel */
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);   opacity: 1; }
+}
+.slide-in {
+  animation: slideIn 0.25s ease-out;
+}
+
+/* Fade-in for match results */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.3s ease-out forwards;
+}
